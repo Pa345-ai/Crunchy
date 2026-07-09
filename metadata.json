@@ -1,0 +1,6 @@
+{
+  "name": "CrunchEngine: Car Crash Sandbox",
+  "description": "Hyper-realistic soft-body physics sandbox with part detachment and procedural metal bending.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

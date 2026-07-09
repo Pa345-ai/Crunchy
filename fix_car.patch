@@ -1,0 +1,32 @@
+--- src/components/Car.tsx
++++ src/components/Car.tsx
+@@ -2,7 +2,7 @@
+ import { useFrame, useThree } from '@react-three/fiber';
+ import { useGLTF, useTexture } from '@react-three/drei';
+ import { RigidBody, CuboidCollider, InstancedRigidBodies, InstancedRigidBodyProps, RapierRigidBody } from '@react-three/rapier';
+-import { useMemo, useRef, useState, useEffect } from 'react';
++import { useMemo, useRef, useState, useEffect, useLayoutEffect } from 'react';
+ import * as THREE from 'three';
+ import { useStore } from '../store';
+ import { EffectsState } from './Effects';
+@@ -99,6 +99,18 @@
+   
+   const [windshieldBroken, setWindshieldBroken] = useState(false);
+ 
++  useLayoutEffect(() => {
++    // Improve materials for ultra realism
++    Object.values(materials).forEach((material: any) => {
++      if (material.isMeshStandardMaterial || material.isMeshPhysicalMaterial) {
++        material.envMapIntensity = 2.0;
++        if (material.name === 'Ferrari_Red') {
++          material.clearcoat = 1.0;
++          material.clearcoatRoughness = 0.1;
++          material.roughness = 0.2;
++        }
++      }
++    });
++  }, [materials]);
++
+   const handleCollision = (payload: any) => {
+     if (!bodyRef.current || !meshRef.current) return;
+     
